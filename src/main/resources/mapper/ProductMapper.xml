@@ -18,6 +18,14 @@
         WHERE   id = #{id}
     </update>
 
+    <select id="findAll" resultType="com.example.productservice.vo.ProductVo">
+        SELECT  id,
+                name,
+                interest_rate,
+                description
+        FROM    products
+    </select>
+
     <select id="findById" parameterType="String" resultType="com.example.productservice.vo.ProductVo">
         SELECT  id,
                 name,

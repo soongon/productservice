@@ -6,11 +6,18 @@ import com.example.productservice.svc.ProductSvc;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProductSvcImpl implements IProductSvc {
 
     private final ProductSvc productSvc;
+
+    @Override
+    public List<ProductDto> getAllProducts() {
+        return productSvc.getAllProducts();
+    }
 
     @Override
     public ProductDto getProduct(String id) {

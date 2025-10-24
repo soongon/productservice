@@ -8,12 +8,22 @@ import com.example.productservice.vo.ProductVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProductSvc {
 
     private final ProductDao productDao;
     private final ProductBiz productBiz;
+
+    public List<ProductDto> getAllProducts() {
+        // dao를 통해 전체 상품 목록 가져온다.
+        List<ProductVo> productVos = productDao.findAll();
+
+        // vo 를 dto 로 변경 (biz 를 사용)
+        return productBiz.convertListVoToListDto(productVos);
+    }
 
     public ProductDto getProduct(String id) {
         ProductVo vo = productDao.findById(id);

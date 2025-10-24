@@ -8,6 +8,8 @@ import com.example.productservice.vo.ProductVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProductBiz {
@@ -45,5 +47,16 @@ public class ProductBiz {
     // 이미 존재하므로 validate만 수행 (중복 체크 생략)
     public boolean exists(String id) {
         return productDao.exists(id);
+    }
+
+    public List<ProductDto> convertListVoToListDto(List<ProductVo> productVos) {
+        return productVos.stream()
+                .map(vo -> new ProductDto(
+                        vo.getId(),
+                        vo.getName(),
+                        bizUtil.roundRate(vo.getInterestRate()),
+                        bizUtil.trimDescription(vo.getDescription())
+                ))
+                .toList();
     }
 }

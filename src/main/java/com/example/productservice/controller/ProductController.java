@@ -6,12 +6,19 @@ import com.example.productservice.isvc.IProductSvc;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/products")
 @RequiredArgsConstructor
 public class ProductController {
 
     private final IProductSvc productSvc;
+
+    @GetMapping
+    public List<ProductDto> getProducts() {
+        return productSvc.getAllProducts();
+    }
 
     @GetMapping("/{id}")
     public ProductDto getProduct(@PathVariable String id) {
