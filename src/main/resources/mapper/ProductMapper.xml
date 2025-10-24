@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.productservice.dao.ProductDao">
+
+    <insert id="insert" parameterType="com.example.productservice.vo.ProductVo">
+        INSERT INTO products (id, name, interest_rate, description)
+        VALUES (#{id}, #{name}, #{interestRate}, #{description})
+    </insert>
+
+    <select id="selectById" parameterType="String" resultType="com.example.productservice.vo.ProductVo">
+        SELECT * FROM products WHERE id = #{id}
+    </select>
+
+    <select id="exists" parameterType="String" resultType="boolean">
+        SELECT COUNT(*) > 0 FROM products WHERE id = #{id}
+    </select>
+
+</mapper>
