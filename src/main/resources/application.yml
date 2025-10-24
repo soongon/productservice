@@ -9,4 +9,12 @@ spring:
       maximum-pool-size: 1
 
 mybatis:
+  # MyBatis SQL 로그
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   mapper-locations: classpath:/mapper/**/*.xml
+
+logging:
+  level:
+    # MyBatis SQL 로그
+    org.mybatis: debug

@@ -13,5 +13,5 @@ public interface ProductDao {
     void insert(ProductVo vo);
     // 상품이 존재하는지 체크하는 함수
     boolean exists(String id);
-    // boolean update(ProductVo vo);
+    void update(ProductVo vo);
 }

@@ -9,8 +9,22 @@
         VALUES (#{id}, #{name}, #{interestRate}, #{description})
     </insert>
 
-    <select id="selectById" parameterType="String" resultType="com.example.productservice.vo.ProductVo">
-        SELECT * FROM products WHERE id = #{id}
+    <update id="update" parameterType="com.example.productservice.vo.ProductVo">
+        UPDATE  products
+        SET
+                name = #{name},
+                interest_rate = #{interestRate},
+                description = #{description}
+        WHERE   id = #{id}
+    </update>
+
+    <select id="findById" parameterType="String" resultType="com.example.productservice.vo.ProductVo">
+        SELECT  id,
+                name,
+                interest_rate,
+                description
+        FROM    products
+        WHERE   id = #{id}
     </select>
 
     <select id="exists" parameterType="String" resultType="boolean">
