@@ -1,8 +1,8 @@
-package com.example.productservice.isvc;
+package com.example.productservice.product.isvc;
 
-import com.example.productservice.dto.ProductDto;
-import com.example.productservice.dto.ProductResponse;
-import com.example.productservice.svc.ProductSvc;
+import com.example.productservice.product.dto.ProductDto;
+import com.example.productservice.product.dto.ProductResponse;
+import com.example.productservice.product.svc.ProductSvc;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +27,11 @@ public class ProductSvcImpl implements IProductSvc {
     @Override
     public ProductResponse registerProduct(ProductDto dto) {
         return productSvc.registerProduct(dto);
+    }
+
+    @Override
+    public ProductResponse registWithAccount(ProductDto dto) {
+        return productSvc.registWithAccount(dto);
     }
 
     @Override

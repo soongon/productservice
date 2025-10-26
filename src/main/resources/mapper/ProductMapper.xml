@@ -2,14 +2,14 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.example.productservice.dao.ProductDao">
+<mapper namespace="com.example.productservice.product.dao.ProductDao">
 
-    <insert id="insert" parameterType="com.example.productservice.vo.ProductVo">
+    <insert id="insert" parameterType="com.example.productservice.product.vo.ProductVo">
         INSERT INTO products (id, name, interest_rate, description)
         VALUES (#{id}, #{name}, #{interestRate}, #{description})
     </insert>
 
-    <update id="update" parameterType="com.example.productservice.vo.ProductVo">
+    <update id="update" parameterType="com.example.productservice.product.vo.ProductVo">
         UPDATE  products
         SET
                 name = #{name},
@@ -18,7 +18,7 @@
         WHERE   id = #{id}
     </update>
 
-    <select id="findAll" resultType="com.example.productservice.vo.ProductVo">
+    <select id="findAll" resultType="com.example.productservice.product.vo.ProductVo">
         SELECT  id,
                 name,
                 interest_rate,
@@ -26,7 +26,7 @@
         FROM    products
     </select>
 
-    <select id="findById" parameterType="String" resultType="com.example.productservice.vo.ProductVo">
+    <select id="findById" parameterType="String" resultType="com.example.productservice.product.vo.ProductVo">
         SELECT  id,
                 name,
                 interest_rate,

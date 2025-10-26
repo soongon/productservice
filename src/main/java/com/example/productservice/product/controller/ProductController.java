@@ -1,8 +1,8 @@
-package com.example.productservice.controller;
+package com.example.productservice.product.controller;
 
-import com.example.productservice.dto.ProductDto;
-import com.example.productservice.dto.ProductResponse;
-import com.example.productservice.isvc.IProductSvc;
+import com.example.productservice.product.dto.ProductDto;
+import com.example.productservice.product.dto.ProductResponse;
+import com.example.productservice.product.isvc.IProductSvc;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,6 +28,11 @@ public class ProductController {
     @PostMapping
     public ProductResponse registerProduct(@RequestBody ProductDto dto) {
         return productSvc.registerProduct(dto);
+    }
+
+    @PostMapping("/regist-with-account")
+    public ProductResponse registWithAccount(@RequestBody ProductDto dto) {
+        return productSvc.registWithAccount(dto);
     }
 
     @PutMapping

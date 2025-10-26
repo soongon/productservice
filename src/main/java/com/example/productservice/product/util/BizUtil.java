@@ -1,4 +1,4 @@
-package com.example.productservice.util;
+package com.example.productservice.product.util;
 
 import org.springframework.stereotype.Component;
 

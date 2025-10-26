@@ -1,4 +1,4 @@
-package com.example.productservice.vo;
+package com.example.productservice.product.vo;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

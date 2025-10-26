@@ -1,10 +1,10 @@
-package com.example.productservice.biz;
+package com.example.productservice.product.biz;
 
-import com.example.productservice.bio.ProductBio;
-import com.example.productservice.dao.ProductDao;
-import com.example.productservice.dto.ProductDto;
-import com.example.productservice.util.BizUtil;
-import com.example.productservice.vo.ProductVo;
+import com.example.productservice.product.bio.ProductBio;
+import com.example.productservice.product.dao.ProductDao;
+import com.example.productservice.product.dto.ProductDto;
+import com.example.productservice.product.util.BizUtil;
+import com.example.productservice.product.vo.ProductVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

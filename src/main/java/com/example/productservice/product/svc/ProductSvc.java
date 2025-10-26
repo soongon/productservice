@@ -1,10 +1,11 @@
-package com.example.productservice.svc;
+package com.example.productservice.product.svc;
 
-import com.example.productservice.biz.ProductBiz;
-import com.example.productservice.dao.ProductDao;
-import com.example.productservice.dto.ProductDto;
-import com.example.productservice.dto.ProductResponse;
-import com.example.productservice.vo.ProductVo;
+import com.example.productservice.product.bio.AccountBio;
+import com.example.productservice.product.biz.ProductBiz;
+import com.example.productservice.product.dao.ProductDao;
+import com.example.productservice.product.dto.ProductDto;
+import com.example.productservice.product.dto.ProductResponse;
+import com.example.productservice.product.vo.ProductVo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +17,8 @@ public class ProductSvc {
 
     private final ProductDao productDao;
     private final ProductBiz productBiz;
+    // 💡 계좌 도메인 호출
+    private final AccountBio accountBio;
 
     public List<ProductDto> getAllProducts() {
         // dao를 통해 전체 상품 목록 가져온다.
@@ -31,6 +34,24 @@ public class ProductSvc {
 
         double finalRate = productBiz.calculateFinalRate(vo.getInterestRate(), id);
         return new ProductDto(vo.getId(), vo.getName(), finalRate, vo.getDescription());
+    }
+
+    public ProductResponse registWithAccount(ProductDto dto) {
+        if (productBiz.isDuplicateId(dto.getId())) {
+            return new ProductResponse(false, "이미 존재하는 상품 ID입니다.");
+        }
+
+        if (!productBiz.validateNameWithBio(dto.getName())) {
+            return new ProductResponse(false, "상품명이 외부 정책에 위배됩니다.");
+        }
+
+        ProductVo vo = productBiz.convertDtoToVo(dto);
+        productDao.insert(vo);
+
+        boolean result = accountBio.createAccountForProduct(vo.getId(), vo.getName());
+        return result
+                ? new ProductResponse(true, "상품 등록 및 계좌 개설 완료")
+                : new ProductResponse(true, "상품 등록 완료, 계좌 개설 실패");
     }
 
     public ProductResponse registerProduct(ProductDto dto) {

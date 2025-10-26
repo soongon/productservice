@@ -1,4 +1,4 @@
-package com.example.productservice.dto;
+package com.example.productservice.product.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

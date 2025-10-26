@@ -1,6 +1,6 @@
-package com.example.productservice.dao;
+package com.example.productservice.product.dao;
 
-import com.example.productservice.vo.ProductVo;
+import com.example.productservice.product.vo.ProductVo;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
